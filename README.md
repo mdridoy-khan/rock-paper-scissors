@@ -17,7 +17,3 @@ npm test
 - **Fair play** (`src/lib/fairness.js`): when a round starts, the computer picks a move with a secure random generator, creates a new 256-bit key and shows `HMAC-SHA256(key, move)`. The move and the key are revealed after the player chooses. To check with another tool, use the move name as the message and the key as plain text (UTF-8), not decoded from hex.
 
 The game runs in the browser, so a player can inspect the computer's move with developer tools. The HMAC proves the opposite direction: that the computer did not change its move.
-
-## Deploy
-
-The app is fully static: `npm run build` creates `dist`, which any static host can serve. On Vercel or Netlify, import the repository and keep the detected Vite settings. HTTPS is required because the browser's Web Crypto API only works in secure contexts.
